@@ -73,6 +73,10 @@ export function isResourceEntryRequestType(entry: ResourceLikeEntry): entry is R
   return entry.initiatorType === 'xmlhttprequest' || entry.initiatorType === 'fetch'
 }
 
+export function isResourceEntryWebSocketType(entry: RumPerformanceResourceTiming) {
+  return /^wss?:\/\//i.test(entry.name)
+}
+
 export function computeResourceEntryDuration(entry: ResourceLikeEntry): Duration {
   const { duration, startTime, responseEnd } = entry
   // For navigation timing, `duration` is the page load time rather than the response time,
