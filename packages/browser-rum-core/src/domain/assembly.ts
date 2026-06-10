@@ -57,6 +57,10 @@ const MODIFIABLE_FIELD_PATHS_BY_EVENT: Record<AssembledRumEvent['type'], Modifia
     'long_task.scripts[].invoker': 'string',
   },
   [RumEventType.VITAL]: COMMON_MODIFIABLE_FIELD_PATHS,
+  // view_update events are created post-assembly in startRumBatch.ts and never go through
+  // this pipeline — they intentionally bypass beforeSend. This entry is required by the
+  // exhaustive type but is never reached in practice.
+  [RumEventType.VIEW_UPDATE]: {},
 }
 
 export function startRumAssembly(

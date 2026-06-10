@@ -430,6 +430,8 @@ describe('rum assembly', () => {
   describe('service and version', () => {
     const extraConfigurationOptions = { service: 'default-service', version: 'default-version' }
 
+    // view_update events bypass the assembly pipeline (created post-assembly in startRumBatch)
+    // and are intentionally not modifiable via beforeSend.
     Object.values(RumEventType)
       .filter((eventType) => eventType !== RumEventType.VIEW_UPDATE)
       .forEach((eventType) => {
